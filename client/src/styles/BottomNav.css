@@ -1,0 +1,55 @@
+.bottomnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 8px 20px;
+  background: var(--bg);
+  border-top: 1px solid var(--divider);
+}
+
+.bottomnav__btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg);
+  font-size: 11px;
+  width: 52px;
+  height: 52px;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.bottomnav__btn span.icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bottomnav__btn--ai {
+  position: relative;
+}
+
+.bottomnav__btn--ai .ai-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c4dff 0%, #ff4dd2 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 0 10px rgba(124, 77, 255, 0.45);
+}
+
+.bottomnav__btn--ai .ai-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #7c4dff, #ff4dd2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

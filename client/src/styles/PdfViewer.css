@@ -1,0 +1,77 @@
+.pdf-stage {
+  flex: 1;
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.pdf-scroller {
+  height: 100%;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+}
+
+.pdf-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+.pdf-scroller::-webkit-scrollbar-thumb {
+  background: var(--bg-elev-2);
+  border-radius: 8px;
+}
+
+.pdf-page-card {
+  flex: 0 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 320px;
+}
+
+.pdf-page-card__placeholder {
+  padding: 28px;
+  color: #555;
+  font-size: 14px;
+  text-align: center;
+}
+
+.pdf-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-dim);
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.pdf-empty__title {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page-indicator {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(40, 40, 40, 0.9);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+}

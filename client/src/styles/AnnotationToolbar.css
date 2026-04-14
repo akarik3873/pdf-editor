@@ -1,0 +1,117 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--divider);
+  overflow-x: auto;
+}
+
+.toolbar__btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--fg);
+  flex-shrink: 0;
+  transition: background 0.12s ease;
+}
+
+.toolbar__btn:hover {
+  background: var(--bg-elev);
+}
+
+.toolbar__btn--active {
+  background: var(--accent-yellow);
+  color: #000;
+}
+
+.toolbar__btn--active:hover {
+  background: var(--accent-yellow-dim);
+}
+
+.toolbar__divider {
+  flex: 1;
+}
+
+.toolbar__btn--undo {
+  color: var(--fg-dim);
+  opacity: 0.6;
+}
+
+/* Icon glyphs */
+.ti {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+}
+
+/* Selection (dashed rectangle) */
+.ti--select {
+  width: 22px;
+  height: 22px;
+  border: 1.5px dashed var(--fg);
+  border-radius: 3px;
+}
+
+/* Highlight (yellow A). Color set by active state. */
+.ti--highlight {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Underline A (with red underline) */
+.ti--underline {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--accent-red);
+}
+
+/* Strike A */
+.ti--strike {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  text-decoration: line-through;
+  text-decoration-color: var(--accent-red);
+  text-decoration-thickness: 2px;
+}
+
+/* Text box — blue T in box */
+.ti--text {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--accent-blue);
+  color: var(--accent-blue);
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Pen — uses a triangle-ish glyph in red */
+.ti--pen {
+  color: var(--accent-red);
+  font-size: 20px;
+}
+
+/* Eraser — yellow block */
+.ti--eraser {
+  color: var(--accent-yellow);
+  font-size: 20px;
+}
+
+.toolbar__btn--active .ti--underline,
+.toolbar__btn--active .ti--strike,
+.toolbar__btn--active .ti--highlight {
+  color: #000;
+}

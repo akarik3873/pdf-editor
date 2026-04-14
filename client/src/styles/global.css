@@ -1,0 +1,52 @@
+:root {
+  --bg: #000;
+  --bg-elev: #111;
+  --bg-elev-2: #1a1a1a;
+  --fg: #f2f2f2;
+  --fg-dim: #9a9a9a;
+  --accent-yellow: #f7d94c;
+  --accent-yellow-dim: #d9bd3b;
+  --accent-red: #e23b3b;
+  --accent-blue: #2f8bff;
+  --divider: #2a2a2a;
+  --pill-bg: #2a2a2a;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+/* App container — phone-frame feel but responsive */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg);
+  position: relative;
+}
