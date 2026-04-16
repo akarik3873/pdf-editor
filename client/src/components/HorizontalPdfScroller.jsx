@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import AnnotationOverlay from './AnnotationOverlay';
 
 // Use the worker shipped in the package. Vite will turn this into a static URL.
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -9,16 +10,22 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
-export default function HorizontalPdfScroller({ fileUrl, onPagesLoaded, onActivePageChange }) {
+export default function HorizontalPdfScroller({
+  fileUrl, onPagesLoaded, onActivePageChange,
+  // annotation props
+  annotations = [], activeTool, activeColor,
+  onAddAnnotation, onUpdateAnnotation, onRemoveAnnotation,
+  selectedId, onSelect,
+}) {
   const scrollerRef = useRef(null);
   const pageRefs = useRef([]);
   const [numPages, setNumPages] = useState(0);
   const [pageHeight, setPageHeight] = useState(0);
+  const [pageDims, setPageDims] = useState({});
 
   useEffect(() => {
     function measure() {
       if (scrollerRef.current) {
-        // leave padding breathing room
         setPageHeight(scrollerRef.current.clientHeight - 32);
       }
     }
@@ -57,6 +64,10 @@ export default function HorizontalPdfScroller({ fileUrl, onPagesLoaded, onActive
     onPagesLoaded && onPagesLoaded(pdf.numPages);
   }
 
+  function handlePageRender(pageNum, page) {
+    setPageDims(prev => ({ ...prev, [pageNum]: { width: page.width, height: page.height } }));
+  }
+
   if (!fileUrl) {
     return (
       <div className="pdf-empty">
@@ -69,20 +80,40 @@ export default function HorizontalPdfScroller({ fileUrl, onPagesLoaded, onActive
   return (
     <div className="pdf-scroller" ref={scrollerRef} data-testid="pdf-scroller">
       <Document file={fileUrl} onLoadSuccess={handleLoad} loading="Loading PDF...">
-        {Array.from({ length: numPages }, (_, i) => (
-          <div
-            key={`page_${i + 1}`}
-            className="pdf-page-card"
-            ref={(n) => { pageRefs.current[i] = n; }}
-          >
-            <Page
-              pageNumber={i + 1}
-              height={pageHeight || 600}
-              renderAnnotationLayer={false}
-              renderTextLayer
-            />
-          </div>
-        ))}
+        {Array.from({ length: numPages }, (_, i) => {
+          const pn = i + 1;
+          const dims = pageDims[pn];
+          return (
+            <div
+              key={`page_${pn}`}
+              className="pdf-page-card"
+              ref={(n) => { pageRefs.current[i] = n; }}
+            >
+              <Page
+                pageNumber={pn}
+                height={pageHeight || 600}
+                renderAnnotationLayer={false}
+                renderTextLayer
+                onRenderSuccess={(page) => handlePageRender(pn, page)}
+              />
+              {dims && (
+                <AnnotationOverlay
+                  pageNumber={pn}
+                  width={dims.width}
+                  height={dims.height}
+                  annotations={annotations}
+                  activeTool={activeTool}
+                  activeColor={activeColor}
+                  onAddAnnotation={onAddAnnotation}
+                  onUpdateAnnotation={onUpdateAnnotation}
+                  onRemoveAnnotation={onRemoveAnnotation}
+                  selectedId={selectedId}
+                  onSelect={onSelect}
+                />
+              )}
+            </div>
+          );
+        })}
       </Document>
     </div>
   );

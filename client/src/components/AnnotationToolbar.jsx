@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import '../styles/AnnotationToolbar.css';
 import { TOOLS } from '../tools/toolTypes';
 
@@ -11,7 +12,23 @@ const TOOL_META = [
   { id: TOOLS.ERASER,    label: 'Eraser',         iconClass: 'ti ti--eraser',    glyph: '\u25AC' },
 ];
 
-export default function AnnotationToolbar({ tool, onSelectTool, onUndo, canUndo = false }) {
+const PALETTE = [
+  { value: '#f7d94c', label: 'Yellow' },
+  { value: '#e23b3b', label: 'Red' },
+  { value: '#2f8bff', label: 'Blue' },
+  { value: '#4caf50', label: 'Green' },
+  { value: '#ff9800', label: 'Orange' },
+  { value: '#9c27b0', label: 'Purple' },
+  { value: '#000000', label: 'Black' },
+  { value: '#ffffff', label: 'White' },
+];
+
+const TOOLS_WITH_COLOR = new Set([TOOLS.HIGHLIGHT, TOOLS.UNDERLINE, TOOLS.STRIKE, TOOLS.TEXT, TOOLS.PEN]);
+
+export default function AnnotationToolbar({ tool, onSelectTool, color, onColorChange, onUndo, canUndo = false }) {
+  const [showPalette, setShowPalette] = useState(false);
+  const showColorBtn = TOOLS_WITH_COLOR.has(tool);
+
   return (
     <div className="toolbar" role="toolbar" aria-label="Annotation tools">
       {TOOL_META.map((meta) => {
@@ -23,12 +40,41 @@ export default function AnnotationToolbar({ tool, onSelectTool, onUndo, canUndo 
             className={`toolbar__btn${active ? ' toolbar__btn--active' : ''}`}
             aria-label={meta.label}
             aria-pressed={active}
-            onClick={() => onSelectTool(meta.id)}
+            onClick={() => { onSelectTool(meta.id); setShowPalette(false); }}
           >
             <span className={meta.iconClass} aria-hidden="true">{meta.glyph}</span>
           </button>
         );
       })}
+
+      {/* Color swatch */}
+      {showColorBtn && (
+        <div className="toolbar__color-wrap">
+          <button
+            type="button"
+            className="toolbar__btn toolbar__btn--color"
+            aria-label="Pick color"
+            onClick={() => setShowPalette(v => !v)}
+          >
+            <span className="toolbar__color-dot" style={{ backgroundColor: color || '#f7d94c' }} />
+          </button>
+          {showPalette && (
+            <div className="toolbar__palette">
+              {PALETTE.map((c) => (
+                <button
+                  key={c.value}
+                  type="button"
+                  className={`toolbar__swatch${color === c.value ? ' toolbar__swatch--active' : ''}`}
+                  style={{ backgroundColor: c.value }}
+                  aria-label={c.label}
+                  onClick={() => { onColorChange(c.value); setShowPalette(false); }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <span className="toolbar__divider" />
       <button
         type="button"

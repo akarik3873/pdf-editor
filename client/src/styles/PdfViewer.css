@@ -36,6 +36,7 @@
   align-items: center;
   justify-content: center;
   min-width: 320px;
+  position: relative;
 }
 
 .pdf-page-card__placeholder {

@@ -1,0 +1,52 @@
+.annotation-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.annotation-svg {
+  display: block;
+  touch-action: none;
+}
+
+.annotation-shape {
+  transition: opacity 0.1s ease;
+}
+
+.annotation--selected {
+  filter: drop-shadow(0 0 3px rgba(47, 139, 255, 0.6));
+}
+
+.annotation-preview {
+  pointer-events: none;
+}
+
+.annotation-selection-box {
+  pointer-events: none;
+}
+
+/* Text input for text-box tool */
+.annotation-text-input {
+  position: absolute;
+  z-index: 20;
+}
+
+.annotation-text-input__field {
+  min-width: 120px;
+  min-height: 32px;
+  padding: 4px 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #000;
+  background: #fff;
+  border: 2px solid var(--accent-blue, #2f8bff);
+  border-radius: 4px;
+  outline: none;
+  resize: both;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.annotation-text-input__field::placeholder {
+  color: #999;
+}
